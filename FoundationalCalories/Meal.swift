@@ -11,11 +11,11 @@ import FoundationModels
 struct Meal: Identifiable {
     let id = UUID()
     let name: String
-    var nutritionalInformation: NutritionalInformation?
+    var calorieInfo: CalorieInfo?
 }
 
 @Generable
-struct NutritionalInformation {
+struct CalorieInfo {
     @Guide(description: "The estimated calories of the food item")
     var calories: Int
 }

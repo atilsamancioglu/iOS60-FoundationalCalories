@@ -20,8 +20,8 @@ import Playgrounds
     // print(result.content)
     
     // Example 2: Calorie estimation with structured output
-    let prompt = "Calculate the approximate calories count for meal with name banana"
-    let result = try await session.respond(to: prompt, generating: NutritionalInformation.self)
+    let prompt = "Calculate the approximate calories count for meal with name pizza"
+    let result = try await session.respond(to: prompt, generating : CalorieInfo.self)
     
     print("Calories: \(result.content.calories)")
 }

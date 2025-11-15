@@ -12,7 +12,13 @@ struct ContentView: View {
     @State private var showingAddMeal = false
     
     var totalCalories: Int {
-        meals.compactMap { $0.nutritionalInformation?.calories }.reduce(0, +)
+        var total = 0
+        for meal in meals {
+            if let calories = meal.calorieInfo?.calories {
+                total += calories
+            }
+        }
+        return total
     }
     
     var body: some View {
@@ -33,7 +39,7 @@ struct ContentView: View {
                                         Text(meal.name)
                                             .font(.headline)
                                         
-                                        if let calories = meal.nutritionalInformation?.calories {
+                                        if let calories = meal.calorieInfo?.calories {
                                             Text("\(calories) calories")
                                                 .font(.subheadline)
                                                 .foregroundStyle(.secondary)
@@ -42,7 +48,7 @@ struct ContentView: View {
                                     
                                     Spacer()
                                     
-                                    if let calories = meal.nutritionalInformation?.calories {
+                                    if let calories = meal.calorieInfo?.calories {
                                         Text("\(calories)")
                                             .font(.title3)
                                             .fontWeight(.semibold)

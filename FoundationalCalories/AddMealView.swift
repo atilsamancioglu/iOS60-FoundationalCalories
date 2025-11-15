@@ -76,8 +76,8 @@ struct AddMealView: View {
         Task {
             do {
                 var meal = Meal(name: foodName)
-                let nutritionalInfo = try await estimator.estimateCalories(for: meal)
-                meal.nutritionalInformation = nutritionalInfo
+                let calorieInfo = try await estimator.estimateCalories(for: meal)
+                meal.calorieInfo = calorieInfo
                 
                 await MainActor.run {
                     onSave(meal)
