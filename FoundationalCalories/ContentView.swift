@@ -8,14 +8,92 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var meals: [Meal] = []
+    @State private var showingAddMeal = false
+    
+    var totalCalories: Int {
+        meals.compactMap { $0.nutritionalInformation?.calories }.reduce(0, +)
+    }
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            Group {
+                if meals.isEmpty {
+                    ContentUnavailableView(
+                        "No Meals Yet",
+                        systemImage: "fork.knife",
+                        description: Text("Add your first meal to start tracking calories")
+                    )
+                } else {
+                    List {
+                        Section {
+                            ForEach(meals) { meal in
+                                HStack {
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text(meal.name)
+                                            .font(.headline)
+                                        
+                                        if let calories = meal.nutritionalInformation?.calories {
+                                            Text("\(calories) calories")
+                                                .font(.subheadline)
+                                                .foregroundStyle(.secondary)
+                                        }
+                                    }
+                                    
+                                    Spacer()
+                                    
+                                    if let calories = meal.nutritionalInformation?.calories {
+                                        Text("\(calories)")
+                                            .font(.title3)
+                                            .fontWeight(.semibold)
+                                            .foregroundStyle(.blue)
+                                    }
+                                }
+                                .padding(.vertical, 4)
+                            }
+                            .onDelete(perform: deleteMeal)
+                        }
+                        
+                        Section {
+                            HStack {
+                                Text("Total Calories")
+                                    .font(.headline)
+                                Spacer()
+                                Text("\(totalCalories)")
+                                    .font(.title2)
+                                    .fontWeight(.bold)
+                                    .foregroundStyle(.green)
+                            }
+                        }
+                    }
+                }
+            }
+            .navigationTitle("Calorie Tracker")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        showingAddMeal = true
+                    } label: {
+                        Image(systemName: "plus")
+                    }
+                }
+                
+                if !meals.isEmpty {
+                    ToolbarItem(placement: .topBarLeading) {
+                        EditButton()
+                    }
+                }
+            }
+            .sheet(isPresented: $showingAddMeal) {
+                AddMealView { meal in
+                    meals.append(meal)
+                }
+            }
         }
-        .padding()
+    }
+    
+    private func deleteMeal(at offsets: IndexSet) {
+        meals.remove(atOffsets: offsets)
     }
 }
 
